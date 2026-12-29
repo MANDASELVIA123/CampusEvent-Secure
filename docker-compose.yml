@@ -1,0 +1,18 @@
+services:
+  campusevent:
+    build: .docker ps
+    image: campusevent:1.0
+    container_name: campusevent-app
+    ports: ["5002:5000"]
+    env_file: [.env]
+    environment:
+      DATABASE_PATH: /app/instance/campusevent.db
+      COOKIE_SECURE: "false"
+    volumes: [campusevent_data:/app/instance]
+    read_only: true
+    tmpfs: [/tmp]
+    security_opt: [no-new-privileges:true]
+    cap_drop: [ALL]
+    restart: unless-stopped
+volumes:
+  campusevent_data:

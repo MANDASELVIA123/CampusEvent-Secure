@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block body %}
+<div class="section-head">
+  <div>
+    <p class="small">ADMINISTRATOR</p>
+    <h1>Data Pendaftar Kegiatan</h1>
+    <p class="muted">Pantau daftar mahasiswa yang sudah mendaftar pada setiap event kampus.</p>
+  </div>
+  <span class="top-user">Total: {{ rows|length }} pendaftar</span>
+</div>
+<div class="card">
+  <table class="table">
+    <tr><th>Username</th><th>Event</th><th>Waktu Daftar</th></tr>
+    {% for r in rows %}
+    <tr><td><b>{{ r.username }}</b></td><td>{{ r.title }}</td><td>{{ r.registered_at }}</td></tr>
+    {% else %}
+    <tr><td colspan="3" class="muted" style="text-align:center;padding:28px">Belum ada pendaftar pada kegiatan saat ini.</td></tr>
+    {% endfor %}
+  </table>
+</div>
+{% endblock %}

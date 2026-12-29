@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% block body %}
+<div class="auth-shell">
+  <div class="auth-side">
+    <div>
+      <img src="{{ url_for('static',filename='logo-stt-wastukancana.jpg') }}" alt="Logo STT Wastukancana" class="auth-emblem">
+      <div class="hero-eyebrow">STT Wastukancana</div>
+      <h2>CampusEvent Portal</h2>
+      <p>Pusat informasi seminar, workshop, pelatihan teknologi, dan pendaftaran kegiatan kemahasiswaan secara terpadu.</p>
+    </div>
+    <ul class="auth-features">
+      <li>🛡 Verifikasi Kode Keamanan (Captcha SVG)</li>
+      <li>🔒 Terproteksi Autentikasi, CSRF, dan RBAC</li>
+      <li>📅 Informasi jadwal &amp; pendaftaran kegiatan real-time</li>
+    </ul>
+  </div>
+  <div class="auth-form-pane">
+    <div class="small">PORTAL KEGIATAN KAMPUS · KEAMANAN LOGIN</div>
+    <h1>Selamat datang</h1>
+    <p class="muted">Masukkan username, password, dan kode keamanan untuk masuk ke portal.</p>
+    <form class="form" method="post" autocomplete="off">
+      <input type="hidden" name="csrf" value="{{ session.get('csrf') }}">
+      <label>Username</label>
+      <input name="username" required autocomplete="off" placeholder="Masukkan username">
+      <label>Password</label>
+      <input type="password" name="password" required autocomplete="new-password" placeholder="Masukkan password">
+      <label>Kode Keamanan</label>
+      <div class="captcha-row">
+        <img src="{{ url_for('captcha_svg') }}" alt="Kode Keamanan" class="captcha-img">
+        <a href="{{ url_for('login') }}" class="btn alt captcha-refresh">↻ Ganti</a>
+      </div>
+      <input name="captcha" required maxlength="5" autocomplete="off" placeholder="Ketik 5 karakter pada gambar di atas" style="text-transform:uppercase;letter-spacing:2px;font-weight:700">
+      <button class="btn" style="width:100%;margin-top:16px;padding:12px">Masuk ke Portal →</button>
+    </form>
+    <p class="small" style="margin-top:16px">Dilindungi proteksi brute-force (5x gagal dikunci 60 detik).</p>
+  </div>
+</div>
+{% endblock %}

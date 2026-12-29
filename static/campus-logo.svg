@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="shieldBg" x1="8" y1="4" x2="56" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#173b6c"/>
+      <stop offset="100%" stop-color="#08172c"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="14" y1="12" x2="50" y2="52" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#f2d282"/>
+      <stop offset="100%" stop-color="#c89636"/>
+    </linearGradient>
+  </defs>
+  <path d="M32 4L54 12V30C54 44.5 44.5 55.2 32 60C19.5 55.2 10 44.5 10 30V12L32 4Z" fill="url(#shieldBg)" stroke="url(#gold)" stroke-width="2.5"/>
+  <path d="M32 9L49 15.4V29.8C49 41.2 41.8 49.8 32 54C22.2 49.8 15 41.2 15 29.8V15.4L32 9Z" stroke="#2d5a94" stroke-width="1"/>
+  <!-- Graduation Cap -->
+  <path d="M32 17L47 23.5L32 30L17 23.5L32 17Z" fill="url(#gold)"/>
+  <path d="M23 26.8V33.2C23 35.8 27 38 32 38C37 38 41 35.8 41 33.2V26.8L32 30.7L23 26.8Z" fill="#e6ecf5" opacity="0.95"/>
+  <path d="M45 24.5V33" stroke="url(#gold)" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="45" cy="34.2" r="1.8" fill="url(#gold)"/>
+  <!-- Open Book Accent -->
+  <path d="M21 41.5C24.5 40 28.5 40.2 32 42.2C35.5 40.2 39.5 40 43 41.5V47C39.5 45.6 35.5 45.8 32 47.8C28.5 45.8 24.5 45.6 21 47V41.5Z" fill="#ffffff" opacity="0.9"/>
+  <path d="M32 42.2V47.8" stroke="#173b6c" stroke-width="1.4"/>
+</svg>

@@ -1,0 +1,1 @@
+{% extends 'base.html' %}{% block body %}<div class="card error"><div class="num">{{ code }}</div><h1>Akses tidak dapat diproses</h1><p>{{ message }}</p><a class="btn" href="{{ url_for('dashboard') if session.get('uid') else url_for('login') }}">Kembali</a></div>{% endblock %}

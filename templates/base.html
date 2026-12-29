@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{{ title or 'CampusEvent — STT Wastukancana' }}</title>
+  <link rel="stylesheet" href="{{ url_for('static',filename='style.css') }}">
+</head>
+<body class="{% if not session.get('uid') %}auth-page{% endif %}">
+{% if session.get('uid') %}
+<aside class="side">
+  <div class="brand-box">
+    <img src="{{ url_for('static',filename='logo-stt-wastukancana.jpg') }}" alt="Logo STT Wastukancana" class="campus-logo">
+    <div>
+      <div class="brand-title">CampusEvent</div>
+      <div class="brand-sub">STT Wastukancana</div>
+    </div>
+  </div>
+  <nav>
+    <div class="nav-label">Menu Utama</div>
+    <a href="{{ url_for('dashboard') }}" class="{% if request.endpoint == 'dashboard' %}active{% endif %}">▦ Dashboard</a>
+    <a href="{{ url_for('events') }}" class="{% if request.endpoint == 'events' %}active{% endif %}">▣ Daftar Event</a>
+    {% if session.get('role')=='admin' %}
+    <div class="nav-label">Administrator</div>
+    <a href="{{ url_for('new_event') }}" class="{% if request.endpoint == 'new_event' %}active{% endif %}">＋ Tambah Event</a>
+    <a href="{{ url_for('registrations') }}" class="{% if request.endpoint == 'registrations' %}active{% endif %}">👥 Data Peserta</a>
+    <a href="{{ url_for('admin_panel') }}" class="{% if request.endpoint == 'admin_panel' %}active{% endif %}">🛡 Keamanan &amp; Akun</a>
+    {% endif %}
+  </nav>
+  <div class="user-panel">
+    <b>{{ session.get('username') }}</b>
+    <span class="role-pill">{{ session.get('role')|upper }}</span>
+    <form method="post" action="{{ url_for('logout') }}">
+      <input type="hidden" name="csrf" value="{{ session.get('csrf') }}">
+      <button class="btn logout">Keluar</button>
+    </form>
+  </div>
+</aside>
+{% endif %}
+<main class="main {% if not session.get('uid') %}no-side{% endif %}">
+  {% if session.get('uid') %}
+  <div class="top">
+    <div class="top-brand">
+      <img src="{{ url_for('static',filename='logo-stt-wastukancana.jpg') }}" alt="Logo STT Wastukancana" class="top-logo">
+      <span>Portal Kegiatan Kampus · STT Wastukancana</span>
+    </div>
+    <div class="top-right">
+      <span class="top-badge">● Sistem Aktif</span>
+      <span class="top-user">{{ session.get('username') }} · {{ session.get('role')|upper }}</span>
+    </div>
+  </div>
+  {% endif %}
+  <div class="wrap">
+    {% for cat,msg in get_flashed_messages(with_categories=true) %}
+    <div class="alert {{ cat }}">{{ msg }}</div>
+    {% endfor %}
+    {% block body %}{% endblock %}
+  </div>
+  {% if session.get('uid') %}
+  <footer class="footer">
+    CampusEvent · STT Wastukancana — Secure Containerized Web Application (Flask + SQLite + Docker)
+  </footer>
+  {% endif %}
+</main>
+</body>
+</html>

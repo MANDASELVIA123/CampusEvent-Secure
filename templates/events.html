@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+{% block body %}
+<div class="section-head">
+  <div>
+    <p class="small">EXPLORE & JOIN</p>
+    <h1>Daftar Event Kampus</h1>
+    <p class="muted">Pilih kegiatan STT Wastukancana yang sesuai minat Anda dan daftarkan diri.</p>
+  </div>
+  {% if session.role=='admin' %}<a class="btn" href="{{ url_for('new_event') }}">＋ Tambah Event</a>{% endif %}
+</div>
+
+<div class="grid">
+{% for e in events %}
+  {% set pct = [100, (e.registered * 100 // e.quota)]|min if e.quota > 0 else 0 %}
+  <article class="card event">
+    <div class="banner">
+      <span class="banner-tag">CAMPUS EVENT</span>
+      <span class="status-pill {% if e.registered >= e.quota %}full{% endif %}">
+        {{ 'Penuh' if e.registered >= e.quota else 'Tersedia' }}
+      </span>
+    </div>
+    <div class="eventbody">
+      <span class="event-date">🗓 {{ e.event_date | replace('T', ' · ') }}</span>
+      <h3>{{ e.title }}</h3>
+      <p>{{ e.description }}</p>
+      <div class="event-meta">📍 {{ e.location }}</div>
+      <div class="quota-box">
+        <div class="quota-label">
+          <span>Kuota Peserta</span>
+          <span>{{ e.registered }} / {{ e.quota }} ({{ pct }}%)</span>
+        </div>
+        <div class="progress"><span style="width: {{ pct }}%"></span></div>
+      </div>
+      {% if session.role=='admin' %}
+      <div class="actions">
+        <a class="btn alt" href="{{ url_for('edit_event',eid=e.id) }}">Edit</a>
+        <form method="post" action="{{ url_for('delete_event',eid=e.id) }}">
+          <input type="hidden" name="csrf" value="{{ session.csrf }}">
+          <button class="btn danger">Hapus</button>
+        </form>
+      </div>
+      {% elif e.is_registered %}
+      <form method="post" action="{{ url_for('unregister',eid=e.id) }}">
+        <input type="hidden" name="csrf" value="{{ session.csrf }}">
+        <button class="btn alt" style="width:100%">✓ Terdaftar (Batalkan)</button>
+      </form>
+      {% else %}
+      <form method="post" action="{{ url_for('register',eid=e.id) }}">
+        <input type="hidden" name="csrf" value="{{ session.csrf }}">
+        <button class="btn" style="width:100%">Daftar Kegiatan →</button>
+      </form>
+      {% endif %}
+    </div>
+  </article>
+{% else %}
+  <div class="card empty-state" style="grid-column: 1 / -1">
+    <h3>Belum ada event</h3>
+    <p class="muted">Daftar event kampus masih kosong.</p>
+  </div>
+{% endfor %}
+</div>
+{% endblock %}

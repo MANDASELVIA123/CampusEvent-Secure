@@ -1,0 +1,96 @@
+{% extends 'base.html' %}
+{% block body %}
+<section class="hero">
+  <div>
+    <span class="hero-eyebrow">STT Wastukancana · Portal Mahasiswa</span>
+    <h1>Halo, {{ session.username }}!</h1>
+    <p>Jelajahi agenda seminar, workshop, dan kegiatan teknologi terbaru di lingkungan STT Wastukancana.</p>
+    <div class="hero-actions">
+      <a class="btn gold" href="{{ url_for('events') }}">Jelajahi Semua Event →</a>
+      {% if session.role == 'admin' %}
+      <a class="btn glass" href="{{ url_for('new_event') }}">＋ Buat Event Baru</a>
+      <a class="btn glass" href="{{ url_for('registrations') }}">👥 Lihat Data Peserta</a>
+      {% endif %}
+    </div>
+  </div>
+  <div class="hero-emblem">
+    <img src="{{ url_for('static',filename='logo-stt-wastukancana.jpg') }}" alt="Logo STT Wastukancana">
+    <span>STT WASTUKANCANA</span>
+  </div>
+</section>
+
+<div class="stats">
+  <div class="card stat-card">
+    <div>
+      <div class="small">TOTAL EVENT</div>
+      <div class="num">{{ stats[0] }}</div>
+      <span class="muted">Agenda kegiatan tersedia</span>
+    </div>
+    <div class="stat-icon">📅</div>
+  </div>
+  <div class="card stat-card gold">
+    <div>
+      <div class="small">TOTAL PENDAFTAR</div>
+      <div class="num">{{ stats[1] }}</div>
+      <span class="muted">Mahasiswa terdaftar</span>
+    </div>
+    <div class="stat-icon">👥</div>
+  </div>
+  <div class="card stat-card sky">
+    <div>
+      <div class="small">PENDAFTARAN SAYA</div>
+      <div class="num">{{ stats[2] }}</div>
+      <span class="muted">Event yang Anda ikuti</span>
+    </div>
+    <div class="stat-icon">🎓</div>
+  </div>
+</div>
+
+<div class="section-head">
+  <div>
+    <div class="small">SOROTAN AGENDA</div>
+    <h2>Event Kampus Mendatang</h2>
+  </div>
+  <a class="btn alt" href="{{ url_for('events') }}">Lihat Semua →</a>
+</div>
+
+<div class="grid">
+{% for e in events %}
+  {% set pct = [100, (e.registered * 100 // e.quota)]|min if e.quota > 0 else 0 %}
+  <article class="card event">
+    <div class="banner">
+      <span class="banner-tag">CAMPUS EVENT</span>
+      <span class="status-pill {% if e.registered >= e.quota %}full{% endif %}">
+        {{ 'Penuh' if e.registered >= e.quota else 'Tersedia' }}
+      </span>
+    </div>
+    <div class="eventbody">
+      <span class="event-date">🗓 {{ e.event_date | replace('T', ' · ') }}</span>
+      <h3>{{ e.title }}</h3>
+      <p>{{ e.description }}</p>
+      <div class="event-meta">📍 {{ e.location }}</div>
+      <div class="quota-box">
+        <div class="quota-label">
+          <span>Kuota Peserta</span>
+          <span>{{ e.registered }} / {{ e.quota }} ({{ pct }}%)</span>
+        </div>
+        <div class="progress"><span style="width: {{ pct }}%"></span></div>
+      </div>
+      <div class="actions">
+        {% if session.role == 'admin' %}
+        <a class="btn alt" href="{{ url_for('edit_event',eid=e.id) }}">Edit Event</a>
+        {% else %}
+        <a class="btn" href="{{ url_for('events') }}">Lihat & Daftar →</a>
+        {% endif %}
+      </div>
+    </div>
+  </article>
+{% else %}
+  <div class="card empty-state" style="grid-column: 1 / -1">
+    <h3>Belum ada event tersedia</h3>
+    <p class="muted">Tambahkan kegiatan baru untuk mulai membuka pendaftaran mahasiswa.</p>
+    {% if session.role == 'admin' %}<a class="btn" href="{{ url_for('new_event') }}">＋ Tambah Event</a>{% endif %}
+  </div>
+{% endfor %}
+</div>
+{% endblock %}
